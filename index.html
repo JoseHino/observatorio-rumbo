@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Observatorio · Rumbo al examen</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%231b4f8a'/%3E%3Cpath d='M5 6v12h13' stroke='white' stroke-width='1.9' fill='none' stroke-linecap='round'/%3E%3Cpath d='m8 14 3-3 3 3 4-6' stroke='white' stroke-width='1.9' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;650&display=swap" rel="stylesheet">
+
+<!-- Kit: no se toca por observatorio -->
+<link rel="stylesheet" href="assets/obs.css">
+
+<style>
+  :root { --brand: #1b4f8a; --brand-ink: #143d6b; --brand-soft: #e8f0f9; }
+  /* en oscuro, el azul de la marca aclarado para que se lea */
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --brand: #3d7fcc; --brand-ink: #7fb0e8; --brand-soft: #16263b; } }
+  :root[data-theme="dark"] { --brand: #3d7fcc; --brand-ink: #7fb0e8; --brand-soft: #16263b; }
+  [hidden] { display: none !important; }
+
+  /* Acceso */
+  .acceso { min-height: 100vh; display: grid; place-items: center; padding: 24px; background: var(--bg); }
+  .acceso-caja { width: 100%; max-width: 380px; background: var(--surface); border: 1px solid var(--line);
+    border-radius: 14px; padding: 28px 26px; box-shadow: 0 6px 24px rgba(15, 30, 60, .06); }
+  .acceso-caja h1 { font-size: 19px; margin: 12px 0 2px; }
+  .acceso-caja p { color: var(--ink-mut); font-size: 13px; margin: 0 0 18px; }
+  .acceso-caja .mark { width: 38px; height: 38px; border-radius: 9px; background: var(--brand); display: grid; place-items: center; }
+  .acceso-caja .mark svg { width: 22px; height: 22px; stroke: #fff; }
+  .acceso-caja label { display: block; font-size: 12.5px; font-weight: 600; color: var(--ink-2); margin: 12px 0 5px; }
+  .acceso-caja input { width: 100%; box-sizing: border-box; font: inherit; font-size: 14px; padding: 10px 12px;
+    border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); color: var(--ink); }
+  .acceso-caja input:focus { outline: 2px solid var(--brand); outline-offset: 1px; }
+  .acceso-caja button { width: 100%; margin-top: 18px; padding: 11px; font: inherit; font-weight: 600; font-size: 14px;
+    border: 0; border-radius: 8px; background: var(--brand); color: #fff; cursor: pointer; }
+  .acceso-caja button[disabled] { opacity: .6; cursor: default; }
+  .acceso-error { color: #b42318; font-size: 13px; margin-top: 12px; min-height: 1em; }
+
+  /* Listados de la sección (solicitudes, cobros, gastos, SEO) */
+  .rb-bloque { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg, 12px); margin-top: 16px; }
+  .rb-bloque h3 { font-size: 14.5px; margin: 0; padding: 15px 17px 4px; }
+  .rb-bloque .rb-sub { color: var(--ink-mut); font-size: 12.5px; padding: 0 17px 8px; }
+  .rb-bloque .obs-table-wrap { display: block; max-height: 420px; }
+  .rb-estado { display: inline-block; padding: 2px 8px; border-radius: 99px; font-size: 11.5px; font-weight: 600; }
+  .rb-estado.aprobada { background: #e3f4ea; color: #1c6b3d; }
+  .rb-estado.pendiente { background: #fff3dc; color: #8a5a00; }
+  .rb-estado.rechazada { background: #fde8e6; color: #9b2c1f; }
+  [data-theme="dark"] .rb-estado.aprobada { background: #183a27; color: #8fd8ac; }
+  [data-theme="dark"] .rb-estado.pendiente { background: #3d2f12; color: #f0c56b; }
+  [data-theme="dark"] .rb-estado.rechazada { background: #44201c; color: #f1a499; }
+  table.obs-table td.izq, table.obs-table th.izq { text-align: left; }
+  table.obs-table td.vacio { text-align: center; color: var(--ink-mut); padding: 18px; }
+
+  /* Formulario de gastos */
+  .rb-form { display: grid; grid-template-columns: 2fr 1.3fr 1fr 1fr auto auto; gap: 8px; align-items: end; padding: 6px 17px 16px; }
+  .rb-form label { display: flex; flex-direction: column; gap: 4px; font-size: 11.5px; font-weight: 600; color: var(--ink-mut); }
+  .rb-form input, .rb-form select { font: inherit; font-size: 13px; padding: 7px 9px; border: 1px solid var(--line-strong);
+    border-radius: 7px; background: var(--surface); color: var(--ink); min-width: 0; }
+  .rb-form .rb-check { flex-direction: row; align-items: center; gap: 6px; padding-bottom: 8px; }
+  .rb-aviso { font-size: 12.5px; padding: 0 17px 12px; color: var(--ink-mut); min-height: 1em; }
+  @media (max-width: 760px) { .rb-form { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+
+<div id="acceso" class="acceso" hidden>
+  <form class="acceso-caja" id="acceso-form" autocomplete="on">
+    <div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6v12h13"/><path d="m8 14 3-3 3 3 4-6"/></svg></div>
+    <h1>Observatorio de Rumbo al examen</h1>
+    <p>Acceso privado. Entra con tu cuenta de administrador de rumboalexamen.es.</p>
+    <label for="acceso-email">Correo</label>
+    <input id="acceso-email" type="email" autocomplete="username" required>
+    <label for="acceso-clave">Contraseña</label>
+    <input id="acceso-clave" type="password" autocomplete="current-password" required>
+    <button type="submit" id="acceso-btn">Entrar</button>
+    <div class="acceso-error" id="acceso-error" role="alert"></div>
+  </form>
+</div>
+
+<div id="obs-app"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+<!-- Kit -->
+<script src="assets/obs-charts.js"></script>
+<script src="assets/obs-ui.js"></script>
+<!-- Este observatorio (los datos llegan en vivo tras entrar; aquí no se guarda ninguno) -->
+<script src="app.js"></script>
+
+</body>
+</html>
