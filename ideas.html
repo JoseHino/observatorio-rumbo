@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#1b4f8a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ideas Rumbo">
+<title>Ideas para vídeos · Rumbo al examen</title>
+<link rel="manifest" href="ideas.webmanifest">
+<link rel="icon" href="ideas-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="ideas-icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;650&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/obs.css">
+<style>
+  :root { --brand: #1b4f8a; --brand-soft: #e8f0f9; }
+  @media (prefers-color-scheme: dark) { :root { --brand: #3d7fcc; --brand-soft: #16263b; } }
+  [hidden] { display: none !important; }
+  html, body { overflow-x: hidden; overscroll-behavior: none; -webkit-text-size-adjust: 100%; touch-action: manipulation; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: Montserrat, system-ui, sans-serif; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  /* 16 px en los campos: el iPhone no hace zoom al tocarlos */
+  input, textarea, select, button { font: inherit; font-size: 16px; }
+
+  .pag { max-width: 680px; margin: 0 auto; padding: calc(14px + env(safe-area-inset-top)) 14px calc(40px + env(safe-area-inset-bottom)); }
+  header.cab { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  header.cab .mark { width: 36px; height: 36px; border-radius: 9px; background: var(--brand); display: grid; place-items: center; flex: none; }
+  header.cab h1 { font-size: 18px; margin: 0; line-height: 1.2; }
+  header.cab p { margin: 2px 0 0; font-size: 12.5px; color: var(--ink-mut); }
+  header.cab .der { margin-left: auto; display: flex; gap: 6px; }
+  .btn { border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); border-radius: 8px;
+    padding: 8px 12px; font-size: 14px; cursor: pointer; text-decoration: none; white-space: nowrap; }
+  .btn.prim { background: var(--brand); border-color: var(--brand); color: #fff; font-weight: 600; }
+  .btn[disabled] { opacity: .55; cursor: default; }
+
+  .caja { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin-bottom: 14px; }
+  .caja h2 { font-size: 15px; margin: 0 0 10px; }
+  textarea, input[type=text], input[type=email], input[type=password], select {
+    width: 100%; padding: 10px 12px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); color: var(--ink); }
+  textarea { resize: vertical; min-height: 64px; }
+  textarea:focus, input:focus, select:focus { outline: 2px solid var(--brand); outline-offset: 1px; }
+  .fila { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
+  .fila select { width: auto; flex: 1 1 140px; }
+  .fila label.chk { display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--ink-2); }
+  .mas { font-size: 13px; color: var(--brand); background: none; border: 0; padding: 6px 0; cursor: pointer; }
+  .aviso { font-size: 13px; color: var(--ink-mut); min-height: 1.2em; margin-top: 6px; }
+  .aviso.mal { color: #b42318; }
+
+  .pest { display: flex; gap: 6px; overflow-x: auto; margin: 0 0 10px; scrollbar-width: none; }
+  .pest::-webkit-scrollbar { display: none; }
+  .pest button { flex: none; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink-2);
+    border-radius: 99px; padding: 6px 12px; font-size: 13.5px; cursor: pointer; }
+  .pest button.on { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .pest .n { opacity: .75; margin-left: 4px; }
+
+  ul.lista { list-style: none; margin: 0; padding: 0; }
+  ul.lista li { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin-bottom: 8px; display: flex; gap: 10px; }
+  .pos { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--brand-soft); color: var(--brand);
+    font-weight: 650; font-size: 13px; display: grid; place-items: center; }
+  .cuerpo { flex: 1; min-width: 0; }
+  .tema { font-size: 15px; line-height: 1.35; word-wrap: break-word; }
+  .notas { font-size: 13px; color: var(--ink-2); margin-top: 4px; white-space: pre-wrap; word-wrap: break-word; }
+  .meta { font-size: 12px; color: var(--ink-mut); margin-top: 6px; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; }
+  .chip { display: inline-block; padding: 1px 8px; border-radius: 99px; font-size: 11.5px; font-weight: 600; background: var(--surface-sunk); color: var(--ink-2); }
+  .chip.preparando { background: #fff3dc; color: #8a5a00; }
+  .chip.hecho { background: #e3f4ea; color: #1c6b3d; }
+  .chip.publicado { background: #e3ecfb; color: #1b4f8a; }
+  .acc { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .acc button { border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-2); border-radius: 7px; padding: 5px 9px; font-size: 13px; cursor: pointer; }
+  .acc button.peligro { color: #b42318; }
+  .vacio { text-align: center; color: var(--ink-mut); padding: 26px 10px; font-size: 14px; }
+  .acceso { max-width: 380px; margin: 12vh auto 0; }
+  .acceso label { display: block; font-size: 13px; font-weight: 600; color: var(--ink-2); margin: 12px 0 5px; }
+  .acceso .btn { width: 100%; margin-top: 16px; padding: 11px; }
+  .nota-pie { font-size: 12px; color: var(--ink-mut); text-align: center; margin-top: 18px; line-height: 1.5; }
+</style>
+</head>
+<body>
+<div class="pag">
+  <header class="cab">
+    <div class="mark"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></div>
+    <div><h1>Ideas para vídeos</h1><p>Rumbo al examen · el próximo vídeo sale de la primera de la cola</p></div>
+    <div class="der" id="cab-der" hidden>
+      <a class="btn" href="./" title="Observatorio">Panel</a>
+      <button class="btn" id="salir" type="button">Salir</button>
+    </div>
+  </header>
+
+  <!-- Acceso (misma cuenta de administrador que el observatorio) -->
+  <form id="acceso" class="caja acceso" hidden autocomplete="on">
+    <h2>Acceso privado</h2>
+    <p style="font-size:13px;color:var(--ink-mut);margin:0">Entra con tu cuenta de administrador de rumboalexamen.es.</p>
+    <label for="email">Correo</label><input id="email" type="email" autocomplete="username" required>
+    <label for="clave">Contraseña</label><input id="clave" type="password" autocomplete="current-password" required>
+    <button class="btn prim" id="entrar" type="submit">Entrar</button>
+    <div class="aviso mal" id="acceso-aviso" role="alert"></div>
+  </form>
+
+  <div id="app" hidden>
+    <form class="caja" id="nueva">
+      <h2 id="form-titulo">Proponer un tema</h2>
+      <textarea id="tema" maxlength="500" required placeholder="Ej.: ¿Qué luces lleva un barco de pesca de arrastre de noche?"></textarea>
+      <button type="button" class="mas" id="ver-notas">+ Añadir notas (enfoque, pregunta de examen, gancho…)</button>
+      <textarea id="notas" maxlength="2000" hidden placeholder="Notas para quien prepara el vídeo"></textarea>
+      <div class="fila">
+        <select id="curso" aria-label="Curso">
+          <option value="">Curso: cualquiera</option>
+          <option value="pnb">PNB</option><option value="per">PER</option><option value="pper">PPER</option>
+          <option value="py">Patrón de Yate</option><option value="cy">Capitán de Yate</option>
+        </select>
+        <label class="chk"><input type="checkbox" id="primera"> La siguiente</label>
+        <button class="btn prim" id="guardar" type="submit">Añadir a la cola</button>
+        <button class="btn" id="cancelar" type="button" hidden>Cancelar</button>
+      </div>
+      <div class="aviso" id="aviso" role="status"></div>
+    </form>
+
+    <nav class="pest" id="pest"></nav>
+    <ul class="lista" id="lista"></ul>
+    <p class="nota-pie">«Preparando» = el motor de vídeos ya la ha cogido. Cuando el vídeo esté listo pasa a «Hechos» y, al subirse a las redes, a «Publicados».<br>Puedes instalar esta página en el móvil: menú del navegador → «Añadir a pantalla de inicio».</p>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+<script>
+(function () {
+  'use strict';
+  var SUPA = { url: 'https://fcmestnnsmfkatrjfayf.supabase.co', key: 'sb_publishable_57SfQ-bNfLtWiIDth2vr-w_ZDZl-uuV' };
+  // misma sesión que el observatorio (mismo storageKey): si ya entraste allí, aquí no pide contraseña
+  var sb = window.supabase && window.supabase.createClient(SUPA.url, SUPA.key,
+    { auth: { persistSession: true, autoRefreshToken: true, storageKey: 'rumbo-observatorio' } });
+  var CURSOS = { pnb: 'PNB', per: 'PER', pper: 'PPER', py: 'Patrón de Yate', cy: 'Capitán de Yate' };
+  var PEST = [['cola', 'En cola'], ['preparando', 'Preparando'], ['hecho', 'Hechos'], ['publicado', 'Publicados'], ['descartada', 'Descartadas']];
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var fecha = function (s) { return s ? new Date(s).toLocaleDateString('es-ES', { day: 'numeric', month: 'short' }) : ''; };
+  var ideas = [], pest = 'cola', editando = null;
+
+  function aviso(t, mal) { var a = $('aviso'); a.textContent = t || ''; a.className = 'aviso' + (mal ? ' mal' : ''); }
+  function mostrarAcceso(msg) { $('app').hidden = true; $('cab-der').hidden = true; $('acceso').hidden = false; $('acceso-aviso').textContent = msg || ''; $('entrar').disabled = false; }
+
+  async function cargar() {
+    var r = await sb.rpc('ideas_lista');
+    if (r.error) {
+      if (/autorizado|permission|JWT|42501/i.test(r.error.message + r.error.code)) { await sb.auth.signOut(); mostrarAcceso('Esta cuenta no es la de administrador.'); }
+      else aviso('No se pudo cargar la cola: ' + r.error.message, true);
+      return;
+    }
+    ideas = r.data || [];
+    $('acceso').hidden = true; $('app').hidden = false; $('cab-der').hidden = false;
+    pintar();
+  }
+
+  function pintar() {
+    $('pest').innerHTML = PEST.map(function (p) {
+      var n = ideas.filter(function (i) { return i.estado === p[0]; }).length;
+      return '<button type="button" data-p="' + p[0] + '" class="' + (pest === p[0] ? 'on' : '') + '">' + p[1] + '<span class="n">' + n + '</span></button>';
+    }).join('');
+    var vis = ideas.filter(function (i) { return i.estado === pest; });
+    if (!vis.length) { $('lista').innerHTML = '<li class="vacio" style="display:block">' + (pest === 'cola' ? 'No hay ideas en la cola. Propón la primera arriba.' : 'Nada por aquí.') + '</li>'; return; }
+    $('lista').innerHTML = vis.map(function (i, k) {
+      var b = function (acc, txt, cls) { return '<button type="button" data-a="' + acc + '" data-id="' + i.id + '"' + (cls ? ' class="' + cls + '"' : '') + '>' + txt + '</button>'; };
+      var acc = [];
+      if (i.estado === 'cola') {
+        if (k > 0) acc.push(b('subir', '↑ Subir'));
+        if (k < vis.length - 1) acc.push(b('bajar', '↓ Bajar'));
+        if (k > 0) acc.push(b('primera', 'Hacer la siguiente'));
+        acc.push(b('editar', 'Editar'), b('descartar', 'Descartar'));
+      } else if (i.estado === 'preparando') {
+        acc.push(b('editar', 'Editar'), b('volver', 'Devolver a la cola'));
+      } else if (i.estado === 'descartada') {
+        acc.push(b('volver', 'Recuperar'), b('borrar', 'Borrar', 'peligro'));
+      } else {
+        acc.push(b('volver', 'Hacer otro vídeo de esto'));
+      }
+      var meta = [];
+      if (i.curso) meta.push('<span class="chip">' + esc(CURSOS[i.curso] || i.curso) + '</span>');
+      if (i.estado !== 'cola' && i.estado !== 'descartada') meta.push('<span class="chip ' + i.estado + '">' + esc(PEST.find(function (p) { return p[0] === i.estado; })[1]) + '</span>');
+      meta.push('Propuesta ' + fecha(i.creada));
+      if (i.tomada && i.estado !== 'cola') meta.push('cogida ' + fecha(i.tomada));
+      if (i.video) meta.push('vídeo ' + esc(i.video));
+      return '<li>' + (i.estado === 'cola' ? '<div class="pos">' + (k + 1) + '</div>' : '') +
+        '<div class="cuerpo"><div class="tema">' + esc(i.tema) + '</div>' + (i.notas ? '<div class="notas">' + esc(i.notas) + '</div>' : '') +
+        '<div class="meta">' + meta.join('') + '</div><div class="acc">' + acc.join('') + '</div></div></li>';
+    }).join('');
+  }
+
+  function modoEditar(i) {
+    editando = i ? i.id : null;
+    $('tema').value = i ? i.tema : ''; $('notas').value = i ? (i.notas || '') : ''; $('curso').value = i ? (i.curso || '') : '';
+    $('notas').hidden = !(i && i.notas); $('ver-notas').hidden = !$('notas').hidden;
+    $('form-titulo').textContent = i ? 'Editar la idea' : 'Proponer un tema';
+    $('guardar').textContent = i ? 'Guardar' : 'Añadir a la cola';
+    $('cancelar').hidden = !i; $('primera').parentNode.hidden = !!i;
+    if (i) { window.scrollTo({ top: 0, behavior: 'smooth' }); $('tema').focus(); }
+  }
+
+  $('ver-notas').addEventListener('click', function () { $('notas').hidden = false; this.hidden = true; $('notas').focus(); });
+  $('cancelar').addEventListener('click', function () { modoEditar(null); aviso(''); });
+  $('pest').addEventListener('click', function (e) { var t = e.target.closest('button[data-p]'); if (t) { pest = t.dataset.p; pintar(); } });
+
+  $('nueva').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var tema = $('tema').value.trim();
+    if (tema.length < 3) { aviso('Escribe el tema.', true); return; }
+    $('guardar').disabled = true; aviso('Guardando…');
+    var r = await sb.rpc('ideas_guardar', { p_id: editando, p_tema: tema, p_curso: $('curso').value, p_notas: $('notas').value, p_primera: $('primera').checked });
+    $('guardar').disabled = false;
+    if (r.error) { aviso('No se pudo guardar: ' + r.error.message, true); return; }
+    var nueva = !editando;
+    modoEditar(null); $('primera').checked = false;
+    aviso(nueva ? 'Añadida a la cola.' : 'Guardada.');
+    if (nueva) pest = 'cola';
+    cargar();
+  });
+
+  $('lista').addEventListener('click', async function (e) {
+    var t = e.target.closest('button[data-a]'); if (!t) return;
+    var id = Number(t.dataset.id), a = t.dataset.a, i = ideas.find(function (x) { return x.id === id; }), r;
+    if (a === 'editar') { modoEditar(i); return; }
+    if (a === 'borrar' && !window.confirm('¿Borrar esta idea para siempre?')) return;
+    t.disabled = true;
+    if (a === 'subir' || a === 'bajar') r = await sb.rpc('ideas_mover', { p_id: id, p_dir: a === 'subir' ? -1 : 1 });
+    else if (a === 'primera') r = await sb.rpc('ideas_estado', { p_id: id, p_estado: 'primera' });
+    else if (a === 'descartar') r = await sb.rpc('ideas_estado', { p_id: id, p_estado: 'descartada' });
+    else if (a === 'volver') r = await sb.rpc('ideas_estado', { p_id: id, p_estado: 'cola' });
+    else if (a === 'borrar') r = await sb.rpc('ideas_borrar', { p_id: id });
+    if (r && r.error) { t.disabled = false; aviso('No se pudo: ' + r.error.message, true); return; }
+    aviso(a === 'volver' ? 'Vuelve a la cola, la primera.' : '');
+    cargar();
+  });
+
+  $('acceso').addEventListener('submit', async function (e) {
+    e.preventDefault(); $('entrar').disabled = true; $('acceso-aviso').textContent = '';
+    var r = await sb.auth.signInWithPassword({ email: $('email').value.trim(), password: $('clave').value });
+    if (r.error) { $('entrar').disabled = false; $('acceso-aviso').textContent = 'Correo o contraseña incorrectos.'; return; }
+    $('clave').value = ''; cargar();
+  });
+  $('salir').addEventListener('click', async function () { await sb.auth.signOut(); mostrarAcceso(''); });
+
+  (async function () {
+    if (!sb) { mostrarAcceso('No se pudo cargar la conexión. Revisa internet.'); return; }
+    var s = await sb.auth.getSession();
+    if (s.data && s.data.session) cargar(); else mostrarAcceso('');
+  })();
+})();
+</script>
+</body>
+</html>

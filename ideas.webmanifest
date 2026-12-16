@@ -1,0 +1,11 @@
+{
+  "name": "Ideas para vídeos · Rumbo al examen",
+  "short_name": "Ideas Rumbo",
+  "start_url": "./ideas.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f6fa",
+  "theme_color": "#1b4f8a",
+  "icons": [{ "src": "ideas-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
