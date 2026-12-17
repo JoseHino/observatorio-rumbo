@@ -146,7 +146,13 @@
   async function cargar() {
     var r = await sb.rpc('ideas_lista');
     if (r.error) {
-      if (/autorizado|permission|JWT|42501/i.test(r.error.message + r.error.code)) { await sb.auth.signOut(); mostrarAcceso('Esta cuenta no es la de administrador.'); }
+      var m = (r.error.message || '') + ' ' + (r.error.code || '');
+      if (/PGRST202|Could not find the function|does not exist/i.test(m)) {
+        // la sesión es buena: falta crear la cola en Supabase (el SQL «PEGAR EN SUPABASE - ideas para videos.sql»)
+        mostrarAcceso('Has entrado bien, pero la cola aún no está creada en la base de datos. Falta pegar en Supabase el SQL «PEGAR EN SUPABASE - ideas para videos.sql» y volver a entrar.');
+        $('entrar').textContent = 'Reintentar'; $('entrar').disabled = false;
+      } else if (/autorizado|permission|JWT|42501/i.test(m)) { await sb.auth.signOut(); mostrarAcceso('Esta cuenta no es la de administrador.'); }
+      else if ($('app').hidden) mostrarAcceso('No se pudo cargar la cola: ' + r.error.message);
       else aviso('No se pudo cargar la cola: ' + r.error.message, true);
       return;
     }
@@ -236,6 +242,8 @@
 
   $('acceso').addEventListener('submit', async function (e) {
     e.preventDefault(); $('entrar').disabled = true; $('acceso-aviso').textContent = '';
+    var s = await sb.auth.getSession();
+    if (s.data && s.data.session) { cargar(); return; }  // «Reintentar»: ya había sesión
     var r = await sb.auth.signInWithPassword({ email: $('email').value.trim(), password: $('clave').value });
     if (r.error) { $('entrar').disabled = false; $('acceso-aviso').textContent = 'Correo o contraseña incorrectos.'; return; }
     $('clave').value = ''; cargar();
